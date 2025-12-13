@@ -118,18 +118,18 @@ class _MealsScreenState extends State<MealsScreen> {
                         itemCount: filteredMeals.length,
                         itemBuilder: (context, index) {
                           return MealCard(
-                            meal: filteredMeals[index],
+                           meal: filteredMeals[index],
                             onTap: () {
                               Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => MealDetailScreen(
-                                    mealId: filteredMeals[index].idMeal,
-                                  ),
-                                ),
-                              );
-                            },
-                          );
+                              context,
+                              MaterialPageRoute(
+                          builder: (context) => MealDetailScreen(
+                        mealId: filteredMeals[index].idMeal,
+                      ),
+                    ),
+                    );
+                  },
+  );
                         },
                       ),
           ),

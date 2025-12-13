@@ -4,6 +4,8 @@ import '../services/api_service.dart';
 import '../widgets/category_card.dart';
 import 'meals_screen.dart';
 import 'meal_detail_screen.dart';
+import 'favorites_screen.dart';
+import '../services/notification_service.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -83,15 +85,65 @@ class _HomeScreenState extends State<HomeScreen> {
 Widget build(BuildContext context) {
   return Scaffold(
     appBar: AppBar(
-      title: const Text('Recipe Categories'),
-      actions: [
-        IconButton(
-          icon: const Icon(Icons.shuffle),
-          onPressed: showRandomMeal,
-          tooltip: 'Random Recipe',
+  title: const Text('Recipe Categories'),
+  actions: [
+    IconButton(
+      icon: const Icon(Icons.favorite),
+      onPressed: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const FavoritesScreen(),
+          ),
+        );
+      },
+      tooltip: 'Favorites',
+    ),
+    IconButton(
+      icon: const Icon(Icons.notifications_active),
+      onPressed: () {
+        NotificationService.showDailyRecipeNotification(
+          context,
+          showRandomMeal,
+        );
+      },
+      tooltip: 'Daily Recipe Notification',
+    ),
+    PopupMenuButton<String>(
+      icon: const Icon(Icons.more_vert),
+      tooltip: 'More options',
+      onSelected: (value) {
+        if (value == 'schedule') {
+          NotificationService.showNotificationScheduled(context);
+        } else if (value == 'random') {
+          showRandomMeal();
+        }
+      },
+      itemBuilder: (context) => [
+        const PopupMenuItem(
+          value: 'random',
+          child: Row(
+            children: [
+              Icon(Icons.shuffle),
+              SizedBox(width: 8),
+              Text('Random Recipe'),
+            ],
+          ),
+        ),
+        const PopupMenuItem(
+          value: 'schedule',
+          child: Row(
+            children: [
+              Icon(Icons.schedule),
+              SizedBox(width: 8),
+              Text('Schedule Daily Reminder'),
+            ],
+          ),
         ),
       ],
     ),
+  ],
+),
     body: Column(
       children: [
         Padding(
